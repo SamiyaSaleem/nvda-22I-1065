@@ -1,0 +1,1 @@
+Run 'make export-evidence' after training/replay to copy runtime evidence here. Also save screenshots: slack_alert.png (webhook redacted), grafana.png, mlflow_runs.png, ghcr_package.png, actions_green.png.

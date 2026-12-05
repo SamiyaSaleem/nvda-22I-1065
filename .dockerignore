@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+venv
+.env
+__pycache__
+*.pyc
+.pytest_cache
+data
+raw
+evidence
+dvcstore
+.dvc
+mlruns
+mlartifacts
+k8s

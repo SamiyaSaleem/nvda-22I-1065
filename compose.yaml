@@ -1,0 +1,133 @@
+name: nvda
+
+x-app-image: &app-image
+  image: ${APP_IMAGE:-nvda-app:local}
+
+services:
+  app:
+    <<: *app-image
+    build:
+      context: .
+      args:
+        GIT_SHA: ${GIT_SHA:-unknown}
+    container_name: nvda-app
+    env_file: .env
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      EVIDENCE_PATH: ${EVIDENCE_PATH:-/evidence}
+      DATASET_PATH: ${DATASET_PATH:-/data/nvda.csv}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data:ro                 
+      - evidence:/evidence              
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [backend]
+
+  mlflow:
+    <<: *app-image
+    container_name: nvda-mlflow
+    command: >
+      mlflow server --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts --serve-artifacts
+      --host 0.0.0.0 --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    networks: [backend]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: nvda-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus:/prometheus
+    depends_on: [app, alertmanager]
+    restart: unless-stopped
+    networks: [backend]
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: nvda-alertmanager
+    environment:
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        mkdir -p /tmp/secrets &&
+        printf '%s' "$${SLACK_WEBHOOK_URL:-http://invalid.invalid/no-webhook-configured}" > /tmp/secrets/slack_webhook_url &&
+        exec /bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml --storage.path=/alertmanager
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager:ro
+      - alertmanager:/alertmanager
+    restart: unless-stopped
+    networks: [backend]
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    container_name: nvda-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    depends_on: [prometheus]
+    restart: unless-stopped
+    networks: [backend]
+
+  
+  mock-market:
+    <<: *app-image
+    container_name: nvda-mock-market
+    profiles: ["mock"]
+    command: ["uvicorn", "nvda.mock_server:app", "--host", "0.0.0.0", "--port", "9000"]
+    environment:
+      MOCK_DATASET: /data/nvda.csv
+      MOCK_SESSION_ID: ${SESSION_ID:-mock-01}
+      MOCK_TOKEN: ${MARKET_API_TOKEN:-dev-token}
+      MOCK_ROLL_NO: ${ROLL_NO:-}
+      MOCK_REPLAY_EVENTS: ${MOCK_REPLAY_EVENTS:-30}
+      MOCK_WAIT_SECONDS: ${MOCK_WAIT_SECONDS:-60}
+      MOCK_OPEN_SECONDS: ${MOCK_OPEN_SECONDS:-20}
+      MOCK_GAP_SECONDS: ${MOCK_GAP_SECONDS:-5}
+      MOCK_POLL_SECONDS: ${MOCK_POLL_SECONDS:-2}
+      MOCK_FAULTS: ${MOCK_FAULTS:-malformed:3,negvol:5,duplicate:7,transient:4,drift:10}
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./data:/data:ro
+    networks: [backend]
+
+volumes:
+  evidence:
+  mlflow:
+  prometheus:
+  alertmanager:
+  grafana:
+
+networks:
+  backend:

@@ -1,0 +1,52 @@
+groups:
+  - name: nvda-market-intelligence
+    rules:
+      - alert: NVDADriftDetected
+        expr: max(nvda_drift_detected) == 1
+        for: 0s
+        labels:
+          severity: warning
+          team: ml
+        annotations:
+          summary: "NVDA data/performance drift detected"
+          description: "The latest drift check flagged data or performance drift (see nvda_drift_statistic and agent_events.jsonl). Automatic retraining was requested."
+
+      - alert: NVDADataQualityFailure
+        expr: increase(nvda_data_validation_failures_total[15m]) > 0
+        for: 0s
+        labels:
+          severity: warning
+          team: ml
+        annotations:
+          summary: "NVDA input data failed validation"
+          description: "{{ $value | printf \"%.0f\" }} invalid bars rejected in the last 15 minutes (malformed rows are excluded, never fabricated)."
+
+      - alert: NVDASubmissionFailures
+        expr: increase(nvda_submission_failures_total[15m]) > 0
+        for: 0s
+        labels:
+          severity: critical
+          team: ml
+        annotations:
+          summary: "NVDA prediction submission attempts failed"
+          description: "{{ $value | printf \"%.0f\" }} failed submission attempts in 15 minutes; check agent logs and receipts."
+
+      - alert: NVDACandidateRejected
+        expr: increase(nvda_model_retrains_total{outcome="rejected"}[30m]) > 0
+        for: 0s
+        labels:
+          severity: info
+          team: ml
+        annotations:
+          summary: "Retrained candidate failed the quality gate"
+          description: "The incumbent model keeps serving."
+
+      - alert: NVDAAppDown
+        expr: up{job="nvda-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: ml
+        annotations:
+          summary: "NVDA app is not being scraped"
+          description: "Prometheus cannot scrape app:8000/metrics for 1 minute."
