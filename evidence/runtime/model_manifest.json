@@ -1,0 +1,84 @@
+{
+  "serving_version": "nvda-v2",
+  "model_path": "models/nvda-v2.joblib",
+  "model_sha256": "5670929ffcd12c19efd40510ea1e5cea193dfd58b707e1c08cc4056501029dcd",
+  "family": "logreg_c0.01",
+  "trained_through": "2018-02-07",
+  "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+  "data_version": "data-v2",
+  "mlflow_run_id": "acf83bafbe7542e380589139fc434ece",
+  "validation_metrics": {
+    "accuracy": 0.5666666666666667,
+    "all_probs_valid": true,
+    "balanced_accuracy": 0.5226244343891403,
+    "brier": 0.24187714822728382,
+    "family": "logreg_c0.01",
+    "log_loss": 0.6763870523923442,
+    "mean_prob": 0.5450129657585848,
+    "n": 60,
+    "prob_std": 0.045465381067572086,
+    "roc_auc": 0.5520361990950226,
+    "train_up_rate": 0.5398981324278438,
+    "up_rate": 0.5666666666666667
+  },
+  "gate": {
+    "baseline_brier": 0.2497546296296297,
+    "candidate_brier": 0.24187714822728382,
+    "checks": {
+      "brier_vs_baseline": true,
+      "brier_vs_incumbent": true,
+      "not_degenerate": true,
+      "probabilities_finite_in_0_1": true
+    },
+    "criteria": {
+      "brier_vs_baseline": "candidate_brier <= baseline_brier + 0.01",
+      "brier_vs_incumbent": "candidate_brier <= incumbent_brier + 0.005",
+      "not_degenerate": "prob_std >= 0.0001 unless the family is base_rate_60",
+      "probabilities_finite_in_0_1": "all holdout probabilities finite and in [0,1]"
+    },
+    "holdout": {
+      "first_date": "2017-11-09",
+      "last_date": "2018-02-06",
+      "n": 60
+    },
+    "incumbent_brier": 0.24666666666666667,
+    "passed": true
+  },
+  "all_versions": {
+    "nvda-v1": {
+      "model_sha256": "2210863d319ee6ab94e102c88285b2918064b0ab5f8500099413ad1f4c6451a3",
+      "mlflow_run_id": "b501c123b8f24354b21c9e4195df9878",
+      "data_version": "data-v1",
+      "trained_through": "2017-06-30",
+      "promoted_at": "2026-12-05T07:17:06Z"
+    },
+    "nvda-v2": {
+      "model_sha256": "5670929ffcd12c19efd40510ea1e5cea193dfd58b707e1c08cc4056501029dcd",
+      "mlflow_run_id": "acf83bafbe7542e380589139fc434ece",
+      "data_version": "data-v2",
+      "trained_through": "2018-02-07",
+      "promoted_at": "2026-12-05T07:17:11Z"
+    }
+  },
+  "history": [
+    {
+      "action": "PROMOTE",
+      "candidate_id": "cand-20261205T071705-ea1987",
+      "mlflow_run_id": "b501c123b8f24354b21c9e4195df9878",
+      "model_sha256": "2210863d319ee6ab94e102c88285b2918064b0ab5f8500099413ad1f4c6451a3",
+      "previous_version": null,
+      "ts": "2026-12-05T07:17:06Z",
+      "version": "nvda-v1"
+    },
+    {
+      "action": "PROMOTE",
+      "candidate_id": "cand-20261205T071709-ed191a",
+      "mlflow_run_id": "acf83bafbe7542e380589139fc434ece",
+      "model_sha256": "5670929ffcd12c19efd40510ea1e5cea193dfd58b707e1c08cc4056501029dcd",
+      "previous_version": "nvda-v1",
+      "ts": "2026-12-05T07:17:11Z",
+      "version": "nvda-v2"
+    }
+  ],
+  "generated_at": "2026-12-05T07:17:11Z"
+}

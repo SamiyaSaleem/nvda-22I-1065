@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": {
+    "probabilities_finite_in_0_1": true,
+    "not_degenerate": true,
+    "brier_vs_baseline": true
+  },
+  "criteria": {
+    "brier_vs_baseline": "candidate_brier <= baseline_brier + 0.01",
+    "brier_vs_incumbent": "candidate_brier <= incumbent_brier + 0.005",
+    "not_degenerate": "prob_std >= 0.0001 unless the family is base_rate_60",
+    "probabilities_finite_in_0_1": "all holdout probabilities finite and in [0,1]"
+  },
+  "candidate_brier": 0.25777777777777783,
+  "baseline_brier": 0.25325925925925924,
+  "incumbent_brier": null,
+  "holdout": {
+    "first_date": "2017-04-05",
+    "last_date": "2017-06-29",
+    "n": 60
+  }
+}

@@ -1,0 +1,15 @@
+artifact_uri: file:///home/user/Desktop/nvda-22I-1065/mlruns/859122622515273030/acf83bafbe7542e380589139fc434ece/artifacts
+end_time: 1796455031027
+entry_point_name: ''
+experiment_id: '859122622515273030'
+lifecycle_stage: active
+run_id: acf83bafbe7542e380589139fc434ece
+run_name: manual-cand-20261205T071709-ed191a
+run_uuid: acf83bafbe7542e380589139fc434ece
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796455031013
+status: 3
+tags: []
+user_id: user

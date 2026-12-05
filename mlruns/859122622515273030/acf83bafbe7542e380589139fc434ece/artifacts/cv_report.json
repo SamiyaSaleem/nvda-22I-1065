@@ -1,0 +1,296 @@
+{
+  "base_rate_60": {
+    "n": 300,
+    "brier": 0.2503888888888889,
+    "accuracy": 0.5566666666666666,
+    "up_rate": 0.5566666666666666,
+    "mean_prob": 0.5633333333333334,
+    "prob_std": 0.0413655788199695,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 0.4783890864886768,
+    "log_loss": 0.6941555109989185,
+    "baseline_brier": 0.2529462962962963,
+    "folds": [
+      {
+        "train_end": 878,
+        "test_start": 878,
+        "test_end": 938,
+        "brier": 0.26333333333333336,
+        "baseline_brier": 0.25736574074074076
+      },
+      {
+        "train_end": 938,
+        "test_start": 938,
+        "test_end": 998,
+        "brier": 0.24861111111111106,
+        "baseline_brier": 0.2581851851851852
+      },
+      {
+        "train_end": 998,
+        "test_start": 998,
+        "test_end": 1058,
+        "brier": 0.24416666666666667,
+        "baseline_brier": 0.24865277777777778
+      },
+      {
+        "train_end": 1058,
+        "test_start": 1058,
+        "test_end": 1118,
+        "brier": 0.251388888888889,
+        "baseline_brier": 0.25368518518518524
+      },
+      {
+        "train_end": 1118,
+        "test_start": 1118,
+        "test_end": 1178,
+        "brier": 0.24444444444444446,
+        "baseline_brier": 0.2468425925925926
+      }
+    ]
+  },
+  "logreg_c0.01": {
+    "n": 300,
+    "brier": 0.24589154240810301,
+    "accuracy": 0.56,
+    "up_rate": 0.5566666666666666,
+    "mean_prob": 0.5623471384513407,
+    "prob_std": 0.05494115847864049,
+    "balanced_accuracy": 0.5098824906577821,
+    "roc_auc": 0.5426140200801405,
+    "log_loss": 0.6874294828890665,
+    "baseline_brier": 0.2529462962962963,
+    "folds": [
+      {
+        "train_end": 878,
+        "test_start": 878,
+        "test_end": 938,
+        "brier": 0.24759523665579855,
+        "baseline_brier": 0.25736574074074076
+      },
+      {
+        "train_end": 938,
+        "test_start": 938,
+        "test_end": 998,
+        "brier": 0.2542486541415572,
+        "baseline_brier": 0.2581851851851852
+      },
+      {
+        "train_end": 998,
+        "test_start": 998,
+        "test_end": 1058,
+        "brier": 0.237108153800652,
+        "baseline_brier": 0.24865277777777778
+      },
+      {
+        "train_end": 1058,
+        "test_start": 1058,
+        "test_end": 1118,
+        "brier": 0.24467313289547754,
+        "baseline_brier": 0.25368518518518524
+      },
+      {
+        "train_end": 1118,
+        "test_start": 1118,
+        "test_end": 1178,
+        "brier": 0.24583253454703016,
+        "baseline_brier": 0.2468425925925926
+      }
+    ]
+  },
+  "logreg_c0.1": {
+    "n": 300,
+    "brier": 0.24686534969261179,
+    "accuracy": 0.56,
+    "up_rate": 0.5566666666666666,
+    "mean_prob": 0.5712006571569331,
+    "prob_std": 0.07090765995208831,
+    "balanced_accuracy": 0.5167709693395164,
+    "roc_auc": 0.5542749088289586,
+    "log_loss": 0.6916716079687159,
+    "baseline_brier": 0.2529462962962963,
+    "folds": [
+      {
+        "train_end": 878,
+        "test_start": 878,
+        "test_end": 938,
+        "brier": 0.2456602203480918,
+        "baseline_brier": 0.25736574074074076
+      },
+      {
+        "train_end": 938,
+        "test_start": 938,
+        "test_end": 998,
+        "brier": 0.26195210137802744,
+        "baseline_brier": 0.2581851851851852
+      },
+      {
+        "train_end": 998,
+        "test_start": 998,
+        "test_end": 1058,
+        "brier": 0.23614831399257233,
+        "baseline_brier": 0.24865277777777778
+      },
+      {
+        "train_end": 1058,
+        "test_start": 1058,
+        "test_end": 1118,
+        "brier": 0.24396542657303472,
+        "baseline_brier": 0.25368518518518524
+      },
+      {
+        "train_end": 1118,
+        "test_start": 1118,
+        "test_end": 1178,
+        "brier": 0.24660068617133252,
+        "baseline_brier": 0.2468425925925926
+      }
+    ]
+  },
+  "logreg_c1": {
+    "n": 300,
+    "brier": 0.24773751920441175,
+    "accuracy": 0.5733333333333334,
+    "up_rate": 0.5566666666666666,
+    "mean_prob": 0.5732580474757657,
+    "prob_std": 0.07588808627211795,
+    "balanced_accuracy": 0.5333393363648642,
+    "roc_auc": 0.5551303408221152,
+    "log_loss": 0.693888798659706,
+    "baseline_brier": 0.2529462962962963,
+    "folds": [
+      {
+        "train_end": 878,
+        "test_start": 878,
+        "test_end": 938,
+        "brier": 0.24583266404246082,
+        "baseline_brier": 0.25736574074074076
+      },
+      {
+        "train_end": 938,
+        "test_start": 938,
+        "test_end": 998,
+        "brier": 0.2639863856578568,
+        "baseline_brier": 0.2581851851851852
+      },
+      {
+        "train_end": 998,
+        "test_start": 998,
+        "test_end": 1058,
+        "brier": 0.23709473032739067,
+        "baseline_brier": 0.24865277777777778
+      },
+      {
+        "train_end": 1058,
+        "test_start": 1058,
+        "test_end": 1118,
+        "brier": 0.2445045820939199,
+        "baseline_brier": 0.25368518518518524
+      },
+      {
+        "train_end": 1118,
+        "test_start": 1118,
+        "test_end": 1178,
+        "brier": 0.24726923390043049,
+        "baseline_brier": 0.2468425925925926
+      }
+    ]
+  },
+  "random_forest_d3": {
+    "n": 300,
+    "brier": 0.2497217924992548,
+    "accuracy": 0.5433333333333333,
+    "up_rate": 0.5566666666666666,
+    "mean_prob": 0.560732209823616,
+    "prob_std": 0.044832477549746744,
+    "balanced_accuracy": 0.49414704425734995,
+    "roc_auc": 0.4945747602539282,
+    "log_loss": 0.6928639567288023,
+    "baseline_brier": 0.2529462962962963,
+    "folds": [
+      {
+        "train_end": 878,
+        "test_start": 878,
+        "test_end": 938,
+        "brier": 0.24853999846107117,
+        "baseline_brier": 0.25736574074074076
+      },
+      {
+        "train_end": 938,
+        "test_start": 938,
+        "test_end": 998,
+        "brier": 0.25083080861145807,
+        "baseline_brier": 0.2581851851851852
+      },
+      {
+        "train_end": 998,
+        "test_start": 998,
+        "test_end": 1058,
+        "brier": 0.2484279579188346,
+        "baseline_brier": 0.24865277777777778
+      },
+      {
+        "train_end": 1058,
+        "test_start": 1058,
+        "test_end": 1118,
+        "brier": 0.25063495181773027,
+        "baseline_brier": 0.25368518518518524
+      },
+      {
+        "train_end": 1118,
+        "test_start": 1118,
+        "test_end": 1178,
+        "brier": 0.25017524568717975,
+        "baseline_brier": 0.2468425925925926
+      }
+    ]
+  },
+  "hist_gbm_d2": {
+    "n": 300,
+    "brier": 0.2521340305018009,
+    "accuracy": 0.5133333333333333,
+    "up_rate": 0.5566666666666666,
+    "mean_prob": 0.5585288870729914,
+    "prob_std": 0.06307054766723653,
+    "balanced_accuracy": 0.4763855747152312,
+    "roc_auc": 0.4809103597316645,
+    "log_loss": 0.6977464892346646,
+    "baseline_brier": 0.2529462962962963,
+    "folds": [
+      {
+        "train_end": 878,
+        "test_start": 878,
+        "test_end": 938,
+        "brier": 0.2574480178669953,
+        "baseline_brier": 0.25736574074074076
+      },
+      {
+        "train_end": 938,
+        "test_start": 938,
+        "test_end": 998,
+        "brier": 0.2568160687338659,
+        "baseline_brier": 0.2581851851851852
+      },
+      {
+        "train_end": 998,
+        "test_start": 998,
+        "test_end": 1058,
+        "brier": 0.2508446653377496,
+        "baseline_brier": 0.24865277777777778
+      },
+      {
+        "train_end": 1058,
+        "test_start": 1058,
+        "test_end": 1118,
+        "brier": 0.24585102868298042,
+        "baseline_brier": 0.25368518518518524
+      },
+      {
+        "train_end": 1118,
+        "test_start": 1118,
+        "test_end": 1178,
+        "brier": 0.24971037188741319,
+        "baseline_brier": 0.2468425925925926
+      }
+    ]
+  }
+}
