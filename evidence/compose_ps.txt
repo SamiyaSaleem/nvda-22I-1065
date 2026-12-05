@@ -1,0 +1,3 @@
+NAME          IMAGE            COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+nvda-app      nvda-app:local   "uvicorn nvda.api:ap…"   app       17 seconds ago   Up 10 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+nvda-mlflow   nvda-app:local   "mlflow server --bac…"   mlflow    18 seconds ago   Up 17 seconds (healthy)   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp, 8000/tcp
