@@ -1,0 +1,143 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 438.0
+python_gc_objects_collected_total{generation="1"} 182.0
+python_gc_objects_collected_total{generation="2"} 18.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 378.0
+python_gc_collections_total{generation="1"} 34.0
+python_gc_collections_total{generation="2"} 3.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="10",patchlevel="12",version="3.10.12"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.920569344e+09
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 2.12590592e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79645522196e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 5.7700000000000005
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 12.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1024.0
+# HELP nvda_predictions_total Accepted prediction records by status
+# TYPE nvda_predictions_total counter
+nvda_predictions_total{status="PREDICTED"} 1.0
+nvda_predictions_total{status="ABSTAINED"} 0.0
+# HELP nvda_predictions_created Accepted prediction records by status
+# TYPE nvda_predictions_created gauge
+nvda_predictions_created{status="PREDICTED"} 1.796455223463057e+09
+nvda_predictions_created{status="ABSTAINED"} 1.7964552234630647e+09
+# HELP nvda_data_validation_failures_total Invalid bars rejected by validation
+# TYPE nvda_data_validation_failures_total counter
+nvda_data_validation_failures_total 0.0
+# HELP nvda_data_validation_failures_created Invalid bars rejected by validation
+# TYPE nvda_data_validation_failures_created gauge
+nvda_data_validation_failures_created 1.7964552234628353e+09
+# HELP nvda_drift_detected 1 if the latest drift check detected drift/bias
+# TYPE nvda_drift_detected gauge
+nvda_drift_detected 0.0
+# HELP nvda_model_retrains_total Retraining attempts by outcome
+# TYPE nvda_model_retrains_total counter
+nvda_model_retrains_total{outcome="promoted"} 0.0
+nvda_model_retrains_total{outcome="rejected"} 0.0
+nvda_model_retrains_total{outcome="failed"} 0.0
+# HELP nvda_model_retrains_created Retraining attempts by outcome
+# TYPE nvda_model_retrains_created gauge
+nvda_model_retrains_created{outcome="promoted"} 1.7964552234630713e+09
+nvda_model_retrains_created{outcome="rejected"} 1.7964552234630783e+09
+nvda_model_retrains_created{outcome="failed"} 1.7964552234630842e+09
+# HELP nvda_prediction_latency_seconds Event processing duration excluding polling
+# TYPE nvda_prediction_latency_seconds histogram
+nvda_prediction_latency_seconds_bucket{le="0.05"} 0.0
+nvda_prediction_latency_seconds_bucket{le="0.1"} 1.0
+nvda_prediction_latency_seconds_bucket{le="0.25"} 1.0
+nvda_prediction_latency_seconds_bucket{le="0.5"} 1.0
+nvda_prediction_latency_seconds_bucket{le="1.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="2.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="5.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="10.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="20.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="30.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="60.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="90.0"} 1.0
+nvda_prediction_latency_seconds_bucket{le="+Inf"} 1.0
+nvda_prediction_latency_seconds_count 1.0
+nvda_prediction_latency_seconds_sum 0.055739519999406184
+# HELP nvda_prediction_latency_seconds_created Event processing duration excluding polling
+# TYPE nvda_prediction_latency_seconds_created gauge
+nvda_prediction_latency_seconds_created 1.7964552234628887e+09
+# HELP nvda_submission_failures_total Failed prediction submission attempts
+# TYPE nvda_submission_failures_total counter
+nvda_submission_failures_total 0.0
+# HELP nvda_submission_failures_created Failed prediction submission attempts
+# TYPE nvda_submission_failures_created gauge
+nvda_submission_failures_created 1.7964552234629452e+09
+# HELP nvda_model_retrain_blocked_total Retrains blocked by insufficient labelled data
+# TYPE nvda_model_retrain_blocked_total counter
+nvda_model_retrain_blocked_total 0.0
+# HELP nvda_model_retrain_blocked_created Retrains blocked by insufficient labelled data
+# TYPE nvda_model_retrain_blocked_created gauge
+nvda_model_retrain_blocked_created 1.7964552234629555e+09
+# HELP nvda_drift_statistic Latest drift statistics
+# TYPE nvda_drift_statistic gauge
+nvda_drift_statistic{name="psi_returns"} 0.031824141895322205
+nvda_drift_statistic{name="psi_log_volume"} 0.24242643562649868
+nvda_drift_statistic{name="vol_ratio"} 0.9735369709999014
+nvda_drift_statistic{name="volume_level"} 0.14816519135632866
+nvda_drift_statistic{name="psi_threshold_effective"} 0.38502441994364106
+# HELP nvda_drift_threshold Frozen drift thresholds
+# TYPE nvda_drift_threshold gauge
+nvda_drift_threshold{name="psi"} 0.25
+nvda_drift_threshold{name="vol_ratio_high"} 2.0
+nvda_drift_threshold{name="vol_ratio_low"} 0.5
+nvda_drift_threshold{name="volume_level"} 0.5878
+# HELP nvda_rolling_performance Rolling matured-label performance
+# TYPE nvda_rolling_performance gauge
+nvda_rolling_performance{name="model_brier"} 0.0
+nvda_rolling_performance{name="baseline_brier"} 0.0
+nvda_rolling_performance{name="accuracy"} 0.0
+nvda_rolling_performance{name="n_matured"} 0.0
+# HELP nvda_model_version_number Numeric part of serving model version (0 = none)
+# TYPE nvda_model_version_number gauge
+nvda_model_version_number 2.0
+# HELP nvda_model_info Serving model identity
+# TYPE nvda_model_info gauge
+nvda_model_info{sha256="5670929ffcd12c19efd40510ea1e5cea193dfd58b707e1c08cc4056501029dcd",trained_through="2018-02-07",version="nvda-v2"} 1.0
+# HELP nvda_last_probability_up Last submitted probability_up
+# TYPE nvda_last_probability_up gauge
+nvda_last_probability_up 0.0
+# HELP nvda_events_processed_total OPEN events processed
+# TYPE nvda_events_processed_total counter
+nvda_events_processed_total 0.0
+# HELP nvda_events_processed_created OPEN events processed
+# TYPE nvda_events_processed_created gauge
+nvda_events_processed_created 1.7964552234630196e+09
+# HELP nvda_agent_evidence_total Central evidence deliveries
+# TYPE nvda_agent_evidence_total counter
+nvda_agent_evidence_total{outcome="accepted"} 0.0
+nvda_agent_evidence_total{outcome="failed"} 0.0
+# HELP nvda_agent_evidence_created Central evidence deliveries
+# TYPE nvda_agent_evidence_created gauge
+nvda_agent_evidence_created{outcome="accepted"} 1.7964552234630904e+09
+nvda_agent_evidence_created{outcome="failed"} 1.7964552234630961e+09
+# HELP nvda_agent_running 1 while the agent loop is running
+# TYPE nvda_agent_running gauge
+nvda_agent_running 1.0
+# HELP nvda_last_event_processed_timestamp_seconds Unix time of last processed event
+# TYPE nvda_last_event_processed_timestamp_seconds gauge
+nvda_last_event_processed_timestamp_seconds 0.0
