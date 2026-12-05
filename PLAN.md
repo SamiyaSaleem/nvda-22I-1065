@@ -29,4 +29,6 @@ before send, identical retries only), leakage (trained_through <= as_of guard), 
 - v1.2 MLflow server crashed with SQLAlchemy 2.1 -> pinned sqlalchemy 2.0.36 / alembic 1.14.0; MLflow
   client retries capped so an outage cannot stall predictions (training now 3.5 s with MLflow down).
 - v1.3 Drift calibration: raw log-volume PSI gave 60–77 % false alarms (volume level trends) ->
-  replaced by median relative volume (x1.8) and a sample-size-aware PSI threshold -> 1–6 % false alarms.
+  replaced by median relative volume (x1.8) and a sample-size-aware PSI threshold -> 1–6 % false alarms on synthetic data; 10.8 % alarm rate on real NVDA (partly genuine regime changes).
+- v1.4 Full Compose stack + mock replay: 40/40 accepted, Slack alerts (data quality, submission, drift,
+  candidate rejected), 3 retrains (3 promoted, 1 rejected), Brier 0.2298 vs baseline 0.2432.

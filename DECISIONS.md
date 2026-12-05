@@ -45,8 +45,15 @@ Tolerances: daily Brier noise on 60 rows is ~0.01, so a stricter rule would reje
 - Volatility: std ratio current/reference outside [0.5, 2.0].
 - Volume: |median relative volume of last 20 sessions| > ln(1.8), relative volume = log volume minus median
   of previous 60. Raw volume PSI was rejected: 60–77 % false alarms because volume levels trend.
-- Measured on the development series: false alarms 1 % (NVDA) / 6 % (AAL); detection power: volatility ×3
-  100 %, ×2 74 %, volume ×4 100 %, ×0.4 77–87 %, +1.5 %/day trend 62–72 %.
+- Calibration: first measured on a synthetic stand-in series during development (alarm rate 1 % / 6 %).
+  Re-measured on the REAL NVDA development data (287 rolling windows, reference 250 / current 40):
+  alarm rate 10.8 % (psi_returns 17, volatility_ratio 16, volume_level 4). Part of this reflects genuine
+  NVDA volatility regime changes in 2016-2018, not pure noise. Thresholds were NOT re-tuned afterwards
+  (frozen policy); an extra alarm only costs one gated retrain (cooldown 10 events), never an unvetted
+  deployment. Detection power (synthetic injection): volatility x3 100 %, x2 74 %, volume x4 100 %,
+  x0.4 77-87 %, +1.5 %/day trend 62-72 %.
+- Mock replay (40 events, faults + drift from event 10): drift detected ~event 20, 3 automatic retrains
+  (3 promoted, 1 rejected), coverage 100 %, model Brier 0.2298 vs baseline 0.2432, accuracy 60.5 %.
 - Performance/bias on matured labels (20): model Brier > baseline + 0.05 or |mean p − up-rate| > 0.25.
 - Malformed data is a validation failure, not drift (validated before drift is computed).
 - Actionable alert = drift becomes active, or still active after 10 events (cooldown) -> RETRAIN_REQUESTED.
