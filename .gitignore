@@ -1,0 +1,12 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+test-results.xml
+mlruns/
+mlartifacts/
+mlflow.db
+raw/
+evidence/runtime/state.db-*
