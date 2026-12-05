@@ -1,0 +1,6 @@
+    Liveness:   http-get http://:8000/health delay=20s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8000/ready delay=10s timeout=1s period=5s #success=1 #failure=3
+    Liveness:   http-get http://:8000/health delay=20s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8000/ready delay=10s timeout=1s period=5s #success=1 #failure=3
+    Liveness:   http-get http://:8000/health delay=20s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8000/ready delay=10s timeout=1s period=5s #success=1 #failure=3

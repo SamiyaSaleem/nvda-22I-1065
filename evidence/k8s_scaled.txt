@@ -1,0 +1,10 @@
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES           SELECTOR
+deployment.apps/nvda-app   3/3     3            3           9m28s   app          nvda-app:local   app=nvda-app
+
+NAME                            READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+pod/nvda-app-65d649b996-925l7   1/1     Running   0          6m25s   10.244.0.4   minikube   <none>           <none>
+pod/nvda-app-65d649b996-bq224   1/1     Running   0          6m25s   10.244.0.5   minikube   <none>           <none>
+pod/nvda-app-65d649b996-w6jvx   1/1     Running   0          5m36s   10.244.0.6   minikube   <none>           <none>
+
+NAME               TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/nvda-app   NodePort   10.99.103.183   <none>        8000:32631/TCP   9m28s   app=nvda-app
